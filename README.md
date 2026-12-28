@@ -60,6 +60,10 @@ Then follow steps 3-7 above.
 
 ## 📖 Usage
 
+![How it works — illustration](assets/how-it-works.webp)
+
+*Illustration of the workflow — not a screenshot.*
+
 <div align="center">
 
 ```
@@ -103,12 +107,12 @@ Convert files between formats:
 
 AutoFill Pro works on **any website** with form fields:
 
-| Job Board | Status | | Job Board | Status |
-|-----------|--------|-|-----------|--------|
-| LinkedIn | ✅ | | StepStone.de | ✅ |
-| Indeed.de | ✅ | | Xing.com | ✅ |
-| Glassdoor | ✅ | | Monster.de | ✅ |
-| Jobbörse (BA) | ✅ | | Any website | ✅ |
+| Job Board | Status | Job Board | Status |
+|-----------|--------|-----------|--------|
+| LinkedIn | ✅ | StepStone.de | ✅ |
+| Indeed.de | ✅ | Xing.com | ✅ |
+| Glassdoor | ✅ | Monster.de | ✅ |
+| Jobbörse (BA) | ✅ | Any website | ✅ |
 
 ---
 
@@ -117,17 +121,41 @@ AutoFill Pro works on **any website** with form fields:
 ```
 autofill-pro/
 ├── manifest.json          # Manifest V3 config
-├── banner.png             # Repo banner
-├── icons/                 # Extension icons
-├── lib/                   # PDF.js library
+├── banner.png / banner.svg # Repo banner
+├── logo.png               # Extension logo
+├── icons/                 # Extension icons (16/48/128)
+├── lib/                   # Vendored libraries (PDF.js, JSZip)
 ├── popup/                 # Extension UI
 │   ├── popup.html
 │   ├── popup.css
-│   └── popup.js
-├── content/               # Form detection
-│   └── content.js
-└── background/            # Service worker
-    └── service-worker.js
+│   ├── popup.js
+│   ├── tracker.html
+│   └── retouch.html
+├── content/               # Form detection & page scripts
+│   ├── content.js
+│   ├── sidebar.js
+│   ├── job-detector.js
+│   ├── cover-letter.js
+│   ├── referral-finder.js
+│   ├── gmail-integration.js
+│   ├── ats-verification.js
+│   ├── dashboard.js
+│   ├── drafter-reviewer.js
+│   ├── interview-prep.js
+│   ├── salary-benchmark.js
+│   └── skill-gap.js
+├── background/            # Service worker & helpers
+│   ├── service-worker.js
+│   ├── ai.js
+│   ├── email-categorizer.js
+│   └── gmail-api.js
+├── utils/                 # Shared helpers
+│   └── crypto.js
+├── tests/                 # Test suite
+├── tasks/                 # Spec & planning notes
+├── docs/                  # Install page + packaged builds
+├── build-crx.js / build-crx.sh / update.sh   # Build & update scripts
+└── package.json           # Project metadata
 ```
 
 ---
